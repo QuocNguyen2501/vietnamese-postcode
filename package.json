@@ -30,6 +30,16 @@
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
       }
+    },
+    "./wards": {
+      "import": {
+        "types": "./dist/wards.d.ts",
+        "default": "./dist/wards.js"
+      },
+      "require": {
+        "types": "./dist/wards.d.cts",
+        "default": "./dist/wards.cjs"
+      }
     }
   },
   "files": [

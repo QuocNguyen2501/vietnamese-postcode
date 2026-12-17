@@ -60,6 +60,35 @@ console.log(findProvince(26000));                // 'Bắc Ninh'
 console.log(findProvince(26000, { old: true })); // 'Bắc Giang'
 ```
 
+### Ward & Commune Lookup (`vietnamese-postcode/wards`)
+
+An optional subpath export covering all **3,321 post-merger** (post-June 12, 2025) wards, communes, and special zones per Decision No. 2334/QD-BKHCN. Callers who only import `vietnamese-postcode` pay zero extra bundle size.
+
+> **Note:** `findWard` returns **post-merger** ward/commune names (it does not include the ~10,000+ pre-merger wards/communes), along with both the post-merger `province` and pre-merger `oldProvince`.
+
+```ts
+import findWard from 'vietnamese-postcode/wards';
+// CommonJS: const findWard = require('vietnamese-postcode/wards');
+
+console.log(findWard('03112'));
+// {
+//   code: '03112',
+//   ward: 'Phường Lê Thanh Nghị',
+//   province: 'Hải Phòng',
+//   oldProvince: 'Hải Dương'
+// }
+
+console.log(findWard(71008));
+// {
+//   code: '71008',
+//   ward: 'Phường Tân Định',
+//   province: 'TP. Hồ Chí Minh',
+//   oldProvince: 'TP. Hồ Chí Minh'
+// }
+
+console.log(findWard(99999)); // -1
+```
+
 ## API
 
 ### `findProvince(postcode, options?)`
@@ -97,10 +126,6 @@ export interface FindProvinceOptions {
   mode?: 'new' | 'old' | 'both';
 }
 ```
-
-## Roadmap
-
-- **Optional ward & commune lookup (`vietnamese-postcode/wards`):** Keep the main `vietnamese-postcode` entry lightweight (~3 KB) for province-level lookups, and add an optional subpath export (`vietnamese-postcode/wards`, e.g. `findWard(postcode)`) covering Vietnam's 3,321 post-merger wards, communes, and special zones (Decision No. 2334/QD-BKHCN) so callers who only need provinces pay zero extra bundle size.
 
 ## Development
 

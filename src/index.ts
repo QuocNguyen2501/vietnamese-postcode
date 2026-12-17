@@ -1,4 +1,5 @@
 import ranges from './postcodes.json';
+import { normalize } from './normalize.js';
 
 export interface PostcodeRange {
   min: number;
@@ -28,18 +29,6 @@ export interface FindProvinceOptions {
 }
 
 const data: readonly PostcodeRange[] = ranges;
-
-/** Normalize input to a non-negative integer postcode, or null if invalid. */
-function normalize(postcode: unknown): number | null {
-  if (typeof postcode === 'number') {
-    return Number.isInteger(postcode) && postcode >= 0 ? postcode : null;
-  }
-  if (typeof postcode === 'string') {
-    const trimmed = postcode.trim();
-    return /^\d+$/.test(trimmed) ? Number(trimmed) : null;
-  }
-  return null;
-}
 
 /** Binary search over sorted, non-overlapping postcode ranges. */
 function search(arr: readonly PostcodeRange[], needle: number): PostcodeRange | null {
