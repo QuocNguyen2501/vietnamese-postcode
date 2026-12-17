@@ -1,6 +1,6 @@
 {
   "name": "vietnamese-postcode",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Find the Vietnamese province matching a postcode (supports post-June 12, 2025 merged provinces by default, plus pre-merger old provinces)",
   "license": "MIT",
   "author": "Quoc Nguyen",
